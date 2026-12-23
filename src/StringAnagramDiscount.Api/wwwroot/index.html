@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aplikasi String, Anagram &amp; Diskon</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div>
+        <h1>String · Anagram · Diskon</h1>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap grid">
+
+    <!-- ================= FR-01 ================= -->
+    <section class="card" aria-labelledby="h1">
+      <div class="card-head">
+        <span class="step">FR-01</span>
+        <h2 id="h1">Pembalikan Bagian Tengah</h2>
+      </div>
+      <ol class="hint">
+        <li>String dibagi di tengah.</li>
+        <li>Bagian kiri dan kanan masing-masing dibalik.</li>
+        <li>Karakter tengah (panjang ganjil) tetap.</li>
+      </ol>
+
+      <label for="strInput">String input</label>
+      <input id="strInput" type="text" placeholder="Contoh: BA3&H-M" autocomplete="off" />
+
+      <div class="row">
+        <button id="btnString" class="primary">Proses</button>
+        <button id="btnStringExample" class="ghost">Muat contoh brief</button>
+      </div>
+
+      <label for="strOutput">Hasil</label>
+      <output id="strOutput" class="output" for="strInput">—</output>
+      <p class="examples">Contoh: <code>123456 → 321654</code> · <code>ABCDEF → CBAFED</code> · <code>BA3&amp;H-M → 3AB&amp;M-H</code></p>
+      <p id="strError" class="error" role="alert"></p>
+    </section>
+
+    <!-- ================= FR-02 ================= -->
+    <section class="card" aria-labelledby="h2">
+      <div class="card-head">
+        <span class="step">FR-02</span>
+        <h2 id="h2">Pemeriksaan Anagram</h2>
+      </div>
+      <p class="hint">Satu kata per baris. Jumlah kata di kedua kolom harus sama. Hasil: <strong>1</strong> = anagram, <strong>0</strong> = bukan.</p>
+
+      <div class="two-cols">
+        <div>
+          <label for="firstWords">firstWords</label>
+          <textarea id="firstWords" rows="5" placeholder="cinema&#10;host&#10;aba&#10;train"></textarea>
+        </div>
+        <div>
+          <label for="secondWords">secondWords</label>
+          <textarea id="secondWords" rows="5" placeholder="iceman&#10;shot&#10;bab&#10;rain"></textarea>
+        </div>
+      </div>
+
+      <div class="row">
+        <button id="btnAnagram" class="primary">Periksa Anagram</button>
+        <button id="btnAnagramExample" class="ghost">Muat contoh brief</button>
+      </div>
+
+      <div id="anagramResult" class="result-box" hidden>
+        <div>Output: <strong id="anagramString" class="mono-big">—</strong></div>
+        <table class="mini-table">
+          <thead><tr><th>#</th><th>Kata 1</th><th>Kata 2</th><th>Hasil</th></tr></thead>
+          <tbody id="anagramTableBody"></tbody>
+        </table>
+      </div>
+      <p id="anagramError" class="error" role="alert"></p>
+    </section>
+
+    <!-- ================= FR-03 ================= -->
+    <section class="card wide" aria-labelledby="h3">
+      <div class="card-head">
+        <span class="step">FR-03</span>
+        <h2 id="h3">Perhitungan Diskon Pelanggan</h2>
+        <span class="tag">tersimpan ke database</span>
+      </div>
+
+      <div class="form-grid">
+        <div>
+          <label for="tipeCustomer">Tipe Customer</label>
+          <select id="tipeCustomer">
+            <option value="Platinum">Platinum — 50%</option>
+            <option value="Gold">Gold — 25%</option>
+            <option value="Silver">Silver — 10%</option>
+          </select>
+        </div>
+        <div>
+          <label for="pointReward">Point Reward</label>
+          <input id="pointReward" type="number" min="0" step="1" value="200" />
+        </div>
+        <div>
+          <label for="totalBelanja">Total Belanja</label>
+          <input id="totalBelanja" type="number" min="0" step="0.01" value="500" />
+        </div>
+      </div>
+
+      <details class="rules">
+        <summary>Tabel aturan diskon (BRD §3.4.2)</summary>
+        <table class="mini-table">
+          <thead><tr><th>Tipe</th><th>Poin 100–300</th><th>Poin 301–500</th><th>Poin &gt;500</th></tr></thead>
+          <tbody>
+            <tr><td>Platinum (50%)</td><td>+35</td><td>+50</td><td>+68</td></tr>
+            <tr><td>Gold (25%)</td><td>+25</td><td>+34</td><td>+52</td></tr>
+            <tr><td>Silver (10%)</td><td>+12</td><td>+27</td><td>+39</td></tr>
+          </tbody>
+        </table>
+        <p class="hint">Poin &lt; 100 → diskon 0. Diskon tidak boleh melebihi Total Belanja.</p>
+      </details>
+
+      <div class="row">
+        <button id="btnDiscount" class="primary">Hitung &amp; Simpan Diskon</button>
+        <button id="btnDiscountExampleA" class="ghost">Contoh A (Platinum)</button>
+        <button id="btnDiscountExampleB" class="ghost">Contoh B (Gold)</button>
+      </div>
+
+      <div id="discountResult" class="result-box" hidden>
+        <div class="result-grid">
+          <div><span>Transaksi ID</span><strong id="dTransaksiId">—</strong></div>
+          <div><span>Persen diterapkan</span><strong id="dPersen">—</strong></div>
+          <div><span>Tambahan tetap</span><strong id="dTambahan">—</strong></div>
+          <div><span>Jumlah Diskon</span><strong id="dDiskon" class="accent">—</strong></div>
+          <div><span>Total Bayar</span><strong id="dBayar">—</strong></div>
+          <div><span>Tanggal</span><strong id="dTanggal">—</strong></div>
+        </div>
+      </div>
+      <p id="discountError" class="error" role="alert"></p>
+
+      <div class="history-head">
+        <h3>Riwayat Transaksi Hari Ini</h3>
+        <button id="btnHistory" class="ghost small">Muat Riwayat</button>
+      </div>
+      <div class="table-scroll">
+        <table class="mini-table">
+          <thead><tr><th>Transaksi ID</th><th>Tipe</th><th>Poin</th><th>Belanja</th><th>Diskon</th><th>Bayar</th></tr></thead>
+          <tbody id="historyBody"><tr><td colspan="6" class="empty">Belum dimuat.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
