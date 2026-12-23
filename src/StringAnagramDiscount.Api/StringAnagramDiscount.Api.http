@@ -1,0 +1,47 @@
+### Health check
+GET http://localhost:5080/api/health
+
+### FR-01 — Contoh brief: 123456 -> 321654
+POST http://localhost:5080/api/string/transform
+Content-Type: application/json
+
+{ "input": "123456" }
+
+### FR-01 — Contoh brief: ABCDEF -> CBAFED
+POST http://localhost:5080/api/string/transform
+Content-Type: application/json
+
+{ "input": "ABCDEF" }
+
+### FR-01 — Contoh brief (ganjil): BA3&H-M -> 3AB&M-H
+POST http://localhost:5080/api/string/transform
+Content-Type: application/json
+
+{ "input": "BA3&H-M" }
+
+### FR-02 — Contoh brief: cinema/iceman, host/shot, aba/bab, train/rain -> 1100
+POST http://localhost:5080/api/anagram/check
+Content-Type: application/json
+
+{
+  "firstWords": ["cinema", "host", "aba", "train"],
+  "secondWords": ["iceman", "shot", "bab", "rain"]
+}
+
+### FR-03 — Contoh brief A: Platinum, 200 poin, total 500 -> diskon 285, bayar 215
+POST http://localhost:5080/api/discount/calculate
+Content-Type: application/json
+
+{ "tipeCustomer": "Platinum", "pointReward": 200, "totalBelanja": 500 }
+
+### FR-03 — Contoh brief B: Gold, 396 poin, total 100 -> diskon 59, bayar 41
+POST http://localhost:5080/api/discount/calculate
+Content-Type: application/json
+
+{ "tipeCustomer": "Gold", "pointReward": 396, "totalBelanja": 100 }
+
+### FR-03 — Ambil transaksi tersimpan (ganti ID dengan hasil POST di atas)
+GET http://localhost:5080/api/discount/20261222_00001
+
+### FR-03 — Riwayat hari ini
+GET http://localhost:5080/api/discount
